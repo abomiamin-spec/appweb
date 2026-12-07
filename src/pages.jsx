@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { LOGO } from "./logo.js";
-import { useApp, Icon, PlatTags, Downloads, AppCard } from "./lib.jsx";
+import { useApp, Icon, PlatTags, Downloads, Buy, AppCard } from "./lib.jsx";
 
 const published = (d) => d.apps.filter((a) => a.published);
 const byDate = (list, k) => [...list].sort((a, b) => b[k].localeCompare(a[k]));
@@ -65,6 +65,10 @@ export function Home() {
     </>
   );
 }
+// Defined at module level so React keeps keyboard focus on a chip after it is activated.
+function Chip({ on, set, v, children }) {
+  return <button className={`chip ${on === v ? "on" : ""}`} aria-pressed={on === v} onClick={() => set(v)}>{children}</button>;
+}
 export function Apps() {
   const { t, L, data } = useApp();
   const [sp] = useSearchParams();
@@ -72,15 +76,15 @@ export function Apps() {
   const [plat, setPlat] = useState("all"), [sort, setSort] = useState("new");
   const r = published(data).filter((a) => (cat === "all" || a.category === cat) && (plat === "all" || a.platforms[plat]?.enabled) && (L(a.name) + L(a.description)).toLowerCase().includes(q.toLowerCase()));
   r.sort((a, b) => sort === "az" ? L(a.name).localeCompare(L(b.name)) : sort === "upd" ? b.updatedAt.localeCompare(a.updatedAt) : b.releaseDate.localeCompare(a.releaseDate));
-  const Chip = ({ on, set, v, children }) => <button className={`chip ${on === v ? "on" : ""}`} onClick={() => set(v)}>{children}</button>;
+  const reset = () => { setQ(""); setCat("all"); setPlat("all"); setSort("new"); };
   return (
     <section><h2>{t("apps")}</h2>
       <div className="glass search" style={{ marginBottom: 14 }}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("ph")} aria-label={t("ph")} /></div>
       <div className="chips" style={{ marginBottom: 10 }}><Chip on={cat} set={setCat} v="all">{t("all")}</Chip>{data.categories.map((c) => <Chip key={c.id} on={cat} set={setCat} v={c.id}>{L(c)}</Chip>)}</div>
       <div className="chips" style={{ marginBottom: 10 }}><span className="muted">{t("sys")}:</span><Chip on={plat} set={setPlat} v="all">{t("all")}</Chip>{["android", "windows", "web"].map((p) => <Chip key={p} on={plat} set={setPlat} v={p}>{p[0].toUpperCase() + p.slice(1)}</Chip>)}</div>
       <div className="chips" style={{ marginBottom: 20 }}><span className="muted">{t("sort")}:</span><Chip on={sort} set={setSort} v="new">{t("s_new")}</Chip><Chip on={sort} set={setSort} v="upd">{t("s_upd")}</Chip><Chip on={sort} set={setSort} v="az">{t("s_az")}</Chip>
-        <button className="chip" onClick={() => { setQ(""); setCat("all"); setPlat("all"); setSort("new"); }}>{t("clear")}</button></div>
-      {r.length ? <div className="grid">{r.map((a) => <AppCard key={a.slug} app={a} />)}</div> : <div className="glass empty">{t("none")}</div>}
+        <button className="chip" onClick={reset}>{t("clear")}</button></div>
+      {r.length ? <div className="grid">{r.map((a) => <AppCard key={a.slug} app={a} />)}</div> : <div className="glass empty">{t("none")}<br /><button className="btn" style={{ marginTop: 12 }} onClick={reset}>{t("clear")}</button></div>}
     </section>
   );
 }
@@ -96,7 +100,7 @@ export function Detail() {
       <div className="glass feat" style={{ marginTop: 12 }}><Icon app={a} />
         <div><h1 style={{ fontSize: 34, margin: 0 }}>{L(a.name)}</h1>
           <div className="chips" style={{ margin: "8px 0" }}>{a.demo && <span className="tag demo">{t("demo")}</span>}<span className="tag">{catName(a.category)}</span></div>
-          <p className="muted">{L(a.description)}</p><div className="chips"><Downloads app={a} /></div></div></div>
+          <p className="muted">{L(a.description)}</p>{a.notice && <div className="notice" style={{ margin: "10px 0 14px" }}>{L(a.notice)}</div>}<div className="chips"><Downloads app={a} /><Buy app={a} /></div></div></div>
       <div className="grid" style={{ marginTop: 16 }}>
         <div className="glass card"><h3>{t("ver")}</h3><p>v{a.version} · {fmt(a.releaseDate)}<br />{t("upd")}: {fmt(a.updatedAt)}{a.size && <><br />{t("size")}: {a.size}</>}</p></div>
         <div className="glass card"><h3>{t("plat")}</h3><div className="chips"><PlatTags app={a} /></div></div>
@@ -138,5 +142,5 @@ export function About() {
 }
 export function NotFound() {
   const { t } = useApp();
-  return <div className="glass empty" style={{ marginTop: 40 }}>404 — {t("nf")}<br /><Link className="btn" style={{ marginTop: 12 }} to="/">{t("home")}</Link></div>;
+  return <div className="glass empty" style={{ marginTop: 40 }}>404 — {t("nf")}<br /><Link className="btn" style={{ marginTop: 12 }} to="/">{t("toHome")}</Link></div>;
 }

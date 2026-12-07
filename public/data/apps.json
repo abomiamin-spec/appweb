@@ -54,5 +54,68 @@
       }
     ],
     "icon": "assets/apps/sen-free/icon.png"
+  },
+  {
+    "slug": "sen-paid",
+    "name": {
+      "ar": "سين - النسخة المدفوعة",
+      "en": "Sen - Paid Version"
+    },
+    "description": {
+      "ar": "تطبيق سين مخصص لكتابة الأسئلة الامتحانية بأدوات بسيطة وعملية.",
+      "en": "Sen is an app for writing exam questions with simple, practical tools."
+    },
+    "notice": {
+      "ar": "بعد التحميل تحصل على تجربة مجانية لمدة 5 ساعات، وبعدها يتطلب البرنامج كود تفعيل.",
+      "en": "After download you get a 5-hour free trial, then the app requires an activation code."
+    },
+    "badge": {
+      "ar": "مدفوع",
+      "en": "Paid"
+    },
+    "buyUrl": "https://t.me/yassir_jabeer",
+    "icon": "assets/apps/sen-paid/icon.png",
+    "category": "productivity",
+    "version": "1.0.0",
+    "releaseDate": "2026-12-04",
+    "updatedAt": "2026-12-04",
+    "featured": false,
+    "published": false,
+    "size": "",
+    "requirements": {
+      "ar": [
+        "Windows 10 أو أحدث"
+      ],
+      "en": [
+        "Windows 10 or later"
+      ]
+    },
+    "platforms": {
+      "android": {
+        "enabled": false,
+        "downloadUrl": "",
+        "fileSize": ""
+      },
+      "windows": {
+        "enabled": true,
+        "downloadUrl": "",
+        "fileSize": ""
+      },
+      "web": {
+        "enabled": false,
+        "url": ""
+      }
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-04",
+        "type": "release",
+        "notes": {
+          "ar": "الإصدار الأول",
+          "en": "First release"
+        }
+      }
+    ]
   }
 ]

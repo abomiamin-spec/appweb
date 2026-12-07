@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import { Link } from "react-router-dom";
 import { T } from "./i18n.js";
 const X = {
-  ar: { add: "إضافة تطبيق", edit: "تعديل", del: "حذف", pub: "منشور", logout: "تسجيل الخروج", saved: "تم الحفظ. سيُعاد نشر الموقع خلال دقائق.", failed: "فشل الحفظ", confirm: "حذف هذا التطبيق؟", err: "تعذّر تحميل البيانات.", retry: "إعادة المحاولة", slug: "المعرّف (إنجليزي صغير)", sizeL: "الحجم", reqL: "المتطلبات (سطر لكل متطلب، عربي | إنجليزي)", logNote: "ملاحظة التحديث (عربي)", logNoteEn: "ملاحظة التحديث (إنجليزي)", cancel: "إلغاء", total: "التطبيقات", feats: "المميزة", unpub: "غير منشور", asAr: "عربي", asEn: "إنجليزي", fSize: "حجم الملف" },
-  en: { add: "Add app", edit: "Edit", del: "Delete", pub: "Published", logout: "Sign out", saved: "Saved. The site will redeploy in a few minutes.", failed: "Save failed", confirm: "Delete this app?", err: "Could not load data.", retry: "Retry", slug: "Slug (lowercase)", sizeL: "Size", reqL: "Requirements (one per line, Arabic | English)", logNote: "Update note (Arabic)", logNoteEn: "Update note (English)", cancel: "Cancel", total: "Apps", feats: "Featured", unpub: "Unpublished", asAr: "Arabic", asEn: "English", fSize: "File size" },
+  ar: { add: "إضافة تطبيق", edit: "تعديل", del: "حذف", pub: "منشور", logout: "تسجيل الخروج", saved: "تم الحفظ. سيُعاد نشر الموقع خلال دقائق.", failed: "فشل الحفظ", confirm: "حذف هذا التطبيق؟", err: "تعذّر تحميل التطبيقات. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.", retry: "إعادة المحاولة", toHome: "العودة للرئيسية", buy: "احصل على كود التفعيل", slug: "المعرّف (إنجليزي صغير)", sizeL: "الحجم", reqL: "المتطلبات (سطر لكل متطلب، عربي | إنجليزي)", logNote: "ملاحظة التحديث (عربي)", logNoteEn: "ملاحظة التحديث (إنجليزي)", cancel: "إلغاء", total: "التطبيقات", feats: "المميزة", unpub: "غير منشور", asAr: "عربي", asEn: "إنجليزي", fSize: "حجم الملف" },
+  en: { add: "Add app", edit: "Edit", del: "Delete", pub: "Published", logout: "Sign out", saved: "Saved. The site will redeploy in a few minutes.", failed: "Save failed", confirm: "Delete this app?", err: "Couldn't load the apps. Check your connection and try again.", retry: "Retry", toHome: "Back to home", buy: "Get an activation code", slug: "Slug (lowercase)", sizeL: "Size", reqL: "Requirements (one per line, Arabic | English)", logNote: "Update note (Arabic)", logNoteEn: "Update note (English)", cancel: "Cancel", total: "Apps", feats: "Featured", unpub: "Unpublished", asAr: "Arabic", asEn: "English", fSize: "File size" },
 };
 export const API = import.meta.env.VITE_API_URL || "";
 const base = import.meta.env.BASE_URL;
@@ -57,13 +57,18 @@ export function Downloads({ app }) {
     return u ? <a key={p} className="btn" href={u} rel="noopener noreferrer">{t(p)}</a> : <button key={p} className="btn" disabled title={t("demoN")}>{t(p)}</button>;
   });
 }
+export function Buy({ app }) {
+  const { t } = useApp();
+  if (!app.buyUrl || !/^https:\/\//.test(app.buyUrl)) return null;
+  return <a className="btn g" href={app.buyUrl} target="_blank" rel="noopener noreferrer">{t("buy")}</a>;
+}
 export function AppCard({ app }) {
   const { t, L, catName } = useApp();
   return (
     <article className="glass card">
       <div className="row"><Icon app={app} /><div><h3>{L(app.name)}</h3><span className="muted">{catName(app.category)} · v{app.version}</span></div></div>
       <p>{L(app.description)}</p>
-      <div className="chips">{app.demo && <span className="tag demo">{t("demo")}</span>}<PlatTags app={app} /></div>
+      <div className="chips">{app.demo && <span className="tag demo">{t("demo")}</span>}{app.badge && <span className="tag paid">{L(app.badge)}</span>}<PlatTags app={app} /></div>
       <Link className="btn g" to={`/app/${app.slug}`}>{t("details")}</Link>
     </article>
   );
