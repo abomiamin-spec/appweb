@@ -10,12 +10,12 @@
       "en": "Sen is an app for writing exam questions with simple, practical tools."
     },
     "category": "productivity",
-    "version": "1.2.0",
+    "version": "2.0.0",
     "releaseDate": "2026-11-18",
     "updatedAt": "2026-11-18",
     "featured": true,
     "published": true,
-    "size": " (118.89 MB",
+    "size": "78.8 MB",
     "requirements": {
       "ar": [
         "Windows 10 أو أحدث",
@@ -29,8 +29,8 @@
     "platforms": {
       "android": {
         "enabled": true,
-        "downloadUrl": "https://github.com/abomiamin-spec/appweb/releases/download/SeenSetup_pro1.2.0/Seen.Setup.1.2.0.exe",
-        "fileSize": " 118.89 MB"
+        "downloadUrl": "https://github.com/abomiamin-spec/appweb/releases/download/sean2.0/sean2.0.APK",
+        "fileSize": "9.43 MB"
       },
       "windows": {
         "enabled": true,
@@ -76,12 +76,12 @@
     "buyUrl": "https://t.me/yassir_jabeer",
     "icon": "assets/apps/sen-paid/icon.png",
     "category": "productivity",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "releaseDate": "2026-12-04",
     "updatedAt": "2026-12-04",
     "featured": false,
-    "published": false,
-    "size": "",
+    "published": true,
+    "size": "118.89 MB",
     "requirements": {
       "ar": [
         "Windows 10 أو أحدث"
@@ -98,8 +98,8 @@
       },
       "windows": {
         "enabled": true,
-        "downloadUrl": "",
-        "fileSize": ""
+        "downloadUrl": "https://github.com/abomiamin-spec/appweb/releases/download/SeenSetup_pro1.2.0/Seen.Setup.1.2.0.exe",
+        "fileSize": "118.89 MB"
       },
       "web": {
         "enabled": false,
@@ -108,7 +108,7 @@
     },
     "changelog": [
       {
-        "version": "1.0.0",
+        "version": "1.2.0",
         "date": "2026-12-04",
         "type": "release",
         "notes": {
