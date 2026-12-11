@@ -4,8 +4,8 @@
     "image": "assets/banners/sen-free.jpg",
     "app": "sen-free",
     "alt": {
-      "ar": "سين - النسخة المجانية",
-      "en": "Sen - Free Version"
+      "ar": "تطبيق سين - النسخة المجانية: مجاني بالكامل وللأبد.",
+      "en": "Sen app - Free Version: completely free, forever."
     },
     "active": true
   },
@@ -14,8 +14,17 @@
     "image": "assets/banners/sen-paid.jpg",
     "app": "sen-paid",
     "alt": {
-      "ar": "سين - النسخة المدفوعة",
-      "en": "Sen - Paid Version"
+      "ar": "تطبيق سين - النسخة المدفوعة، الإصدار الأول، أصبح متاحاً الآن. يمكنكم تجربة التطبيق لمدة 5 ساعات قبل الشراء.",
+      "en": "Sen app - Paid Version, first release, now available. Try the app for 5 hours before you buy."
+    },
+    "active": true
+  },
+  {
+    "id": "coming-soon",
+    "image": "assets/banners/ads.jpg",
+    "alt": {
+      "ar": "انتظرونا بتطبيقات جديدة مخصصة لأصحاب مكاتب الاستنساخ والأساتذة والمعلمين. تابعونا على إنستغرام وتيك توك: 24ciq",
+      "en": "Stay tuned for new apps for copy-shop owners and teachers. Follow us on Instagram and TikTok: 24ciq"
     },
     "active": true
   }
