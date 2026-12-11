@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sen-free",
+    "image": "assets/banners/sen-free.jpg",
+    "app": "sen-free",
+    "alt": {
+      "ar": "سين - النسخة المجانية",
+      "en": "Sen - Free Version"
+    },
+    "active": true
+  },
+  {
+    "id": "sen-paid",
+    "image": "assets/banners/sen-paid.jpg",
+    "app": "sen-paid",
+    "alt": {
+      "ar": "سين - النسخة المدفوعة",
+      "en": "Sen - Paid Version"
+    },
+    "active": true
+  }
+]

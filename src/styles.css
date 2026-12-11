@@ -97,3 +97,17 @@ main:focus{outline:none}
 html[dir=rtl] .progress{transform-origin:right}
 
 .tag.paid{background:color-mix(in srgb,#e8a317 22%,transparent);color:var(--warn)}
+
+/* ===== Promo banners slider ===== */
+.banners{margin-top:20px}
+.bn-stage{position:relative;aspect-ratio:8/3;border-radius:20px;overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sh);background:var(--card)}
+.bn-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
+.bn-slide.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.bn-slide a,.bn-slide picture,.bn-slide img{display:block;width:100%;height:100%}
+.bn-slide img{object-fit:cover}
+.bn-ctl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.bn-dots{display:flex;align-items:center}
+.bn-dot{min-width:30px;min-height:44px;display:grid;place-items:center;background:none;border:0;padding:0}
+.bn-dot::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--tx2);opacity:.45;transition:width var(--dur),opacity var(--dur)}
+.bn-dot[aria-current="true"]::before{width:26px;background:var(--btn1);opacity:1}
+@media(max-width:760px){.bn-stage{aspect-ratio:16/9;border-radius:16px}}

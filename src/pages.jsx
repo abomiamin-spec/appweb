@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { LOGO } from "./logo.js";
+import Banners from "./Banners.jsx";
 import { useApp, Icon, PlatTags, Downloads, Buy, AppCard } from "./lib.jsx";
 
 const published = (d) => d.apps.filter((a) => a.published);
@@ -46,6 +47,7 @@ export function Home() {
   const submit = (e) => { e.preventDefault(); nav(`/apps?q=${encodeURIComponent(new FormData(e.target).get("q") || "")}`); };
   return (
     <>
+      <Banners />
       <div className="hero">
         <h1>{t("h1")}</h1><p>{t("sub")}</p>
         <form className="glass search" onSubmit={submit}><input name="q" placeholder={t("ph")} aria-label={t("ph")} /><button className="btn">{t("browse")}</button></form>
