@@ -53,6 +53,8 @@ export function Home() {
         <form className="glass search" onSubmit={submit}><input name="q" placeholder={t("ph")} aria-label={t("ph")} /><button className="btn">{t("browse")}</button></form>
         <div className="count">{ps.length} {t("published")}</div>
       </div>
+      <section><h2>{t("cats")}</h2><div className="chips">{data.categories.map((c) => <Link key={c.id} className="chip" to={`/apps?cat=${c.id}`}>{L(c)}</Link>)}</div></section>
+      <section><h2>{t("latest")}</h2><div className="grid">{byDate(ps, "releaseDate").slice(0, 3).map((a) => <AppCard key={a.slug} app={a} />)}</div></section>
       {f && (
         <section><h2>{t("feat")}</h2>
           <div className="glass feat"><Icon app={f} />
@@ -60,9 +62,7 @@ export function Home() {
               <div className="chips" style={{ marginBottom: 14 }}><span className="tag">v{f.version}</span><span className="tag">{catName(f.category)}</span><PlatTags app={f} /></div>
               <div className="chips"><Link className="btn g" to={`/app/${f.slug}`}>{t("details")}</Link><Downloads app={f} /></div></div></div></section>
       )}
-      <section><h2>{t("cats")}</h2><div className="chips">{data.categories.map((c) => <Link key={c.id} className="chip" to={`/apps?cat=${c.id}`}>{L(c)}</Link>)}</div></section>
-      <section><h2>{t("latest")}</h2><div className="grid">{byDate(ps, "releaseDate").slice(0, 3).map((a) => <AppCard key={a.slug} app={a} />)}</div></section>
-      <section><h2>{t("recent")}</h2><div className="grid">{byDate(ps, "updatedAt").slice(0, 3).map((a) => <AppCard key={a.slug} app={a} />)}</div></section>
+      <section><h2>{t("allApps")}</h2><div className="grid">{byDate(ps, "updatedAt").map((a) => <AppCard key={a.slug} app={a} />)}</div></section>
       <section><AboutBox home /></section>
     </>
   );
