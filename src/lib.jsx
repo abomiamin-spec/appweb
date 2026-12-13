@@ -49,12 +49,14 @@ export const Icon = ({ app, cls = "" }) => {
   if (app.icon) return <div className={`ic has-img ${cls}`}><img src={`${base}${app.icon}`} alt={L(app.name)} loading="lazy" /></div>;
   return <div className={`ic ${cls}`} aria-hidden="true">{(L(app.name).trim()[0] || "?").toUpperCase()}</div>;
 };
-export const PlatTags = ({ app }) => platsOf(app).map((p) => <span key={p} className="tag">{PN[p]}</span>);
+export const PlatTags = ({ app }) => platsOf(app).map((p) => <span key={p} className="tag">{app.platforms[p].tag || PN[p]}</span>);
 export function Downloads({ app }) {
-  const { t } = useApp();
+  const { t, L } = useApp();
   return platsOf(app).map((p) => {
     const pl = app.platforms[p], u = p === "web" ? pl.url : pl.downloadUrl;
-    return u ? <a key={p} className="btn" href={u} rel="noopener noreferrer">{t(p)}</a> : <button key={p} className="btn" disabled title={t("demoN")}>{t(p)}</button>;
+    const text = pl.label ? L(pl.label) : t(p);
+    if (!u) return <button key={p} className="btn" disabled title={t("demoN")}>{text}</button>;
+    return <a key={p} className="btn" href={u} rel="noopener noreferrer" {...(p === "web" ? { target: "_blank" } : {})}>{text}</a>;
   });
 }
 export function Buy({ app }) {

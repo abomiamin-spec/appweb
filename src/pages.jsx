@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { LOGO } from "./logo.js";
 import Banners from "./Banners.jsx";
-import { useApp, Icon, PlatTags, Downloads, Buy, AppCard } from "./lib.jsx";
+import { useApp, Icon, PlatTags, Downloads, Buy, AppCard, platsOf } from "./lib.jsx";
 
 const published = (d) => d.apps.filter((a) => a.published);
 const byDate = (list, k) => [...list].sort((a, b) => b[k].localeCompare(a[k]));
@@ -102,7 +102,8 @@ export function Detail() {
       <div className="glass feat" style={{ marginTop: 12 }}><Icon app={a} />
         <div><h1 style={{ fontSize: 34, margin: 0 }}>{L(a.name)}</h1>
           <div className="chips" style={{ margin: "8px 0" }}>{a.demo && <span className="tag demo">{t("demo")}</span>}<span className="tag">{catName(a.category)}</span></div>
-          <p className="muted">{L(a.description)}</p>{a.notice && <div className="notice" style={{ margin: "10px 0 14px" }}>{L(a.notice)}</div>}<div className="chips"><Downloads app={a} /><Buy app={a} /></div></div></div>
+          <p className="muted">{L(a.description)}</p>{a.notice && <div className="notice" style={{ margin: "10px 0 14px" }}>{L(a.notice)}</div>}<div className="chips"><Downloads app={a} /><Buy app={a} /></div>
+          {platsOf(a).filter((p) => a.platforms[p].note).map((p) => <div key={p} className="notice" style={{ margin: "14px 0 0" }}>{a.platforms[p].label && <b>{L(a.platforms[p].label)}: </b>}{L(a.platforms[p].note)}</div>)}</div></div>
       <div className="grid" style={{ marginTop: 16 }}>
         <div className="glass card"><h3>{t("ver")}</h3><p>v{a.version} · {fmt(a.releaseDate)}<br />{t("upd")}: {fmt(a.updatedAt)}{a.size && <><br />{t("size")}: {a.size}</>}</p></div>
         <div className="glass card"><h3>{t("plat")}</h3><div className="chips"><PlatTags app={a} /></div></div>

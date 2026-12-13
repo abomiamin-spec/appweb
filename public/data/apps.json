@@ -38,8 +38,18 @@
         "fileSize": "78.8 MB"
       },
       "web": {
-        "enabled": false,
-        "url": ""
+        "enabled": true,
+        "url": "https://abomiamin-spec.github.io/myapp/",
+        "fileSize": "",
+        "label": {
+          "ar": "نسخة الآيفون (رابط)",
+          "en": "iPhone version (web link)"
+        },
+        "tag": "iPhone",
+        "note": {
+          "ar": "هذه النسخة لمستخدمي أبل. تطبيق سين الخاص بالآيفون لم يكتمل بعد، لذلك رفعنا لكم هذه النسخة من التطبيق على شكل رابط. يُنصح باستخدام التطبيق داخل متصفح كروم أو إيدج.",
+          "en": "This version is for Apple users. The Sen app for iPhone is not finished yet, so we are providing this version as a web link. We recommend using it in Chrome or Edge."
+        }
       }
     },
     "changelog": [
