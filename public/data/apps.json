@@ -108,7 +108,7 @@
       },
       "windows": {
         "enabled": true,
-        "downloadUrl": "https://github.com/abomiamin-spec/appweb/releases/download/SeenSetup_pro1.2.0/Seen.Setup.1.2.0.exe",
+        "downloadUrl": "https://github.com/yassirjabeer/appweb/releases/download/SeenSetup_pro1.2.0/Seen.Setup.1.2.0.exe",
         "fileSize": "124.8 MB"
       },
       "web": {
