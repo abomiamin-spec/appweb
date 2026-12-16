@@ -83,15 +83,15 @@
       "ar": "مدفوع",
       "en": "Paid"
     },
-    "buyUrl": "https://t.me/yassir_jabeer",
+    "buyUrl": "https://wa.me/4assir?s=t",
     "icon": "assets/apps/sen-paid/icon.png",
     "category": "productivity",
     "version": "1.2.0",
     "releaseDate": "2026-12-04",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-16",
     "featured": false,
     "published": true,
-    "size": "118.89 MB",
+    "size": "124.8 MB",
     "requirements": {
       "ar": [
         "Windows 10 أو أحدث"
@@ -109,7 +109,7 @@
       "windows": {
         "enabled": true,
         "downloadUrl": "https://github.com/abomiamin-spec/appweb/releases/download/SeenSetup_pro1.2.0/Seen.Setup.1.2.0.exe",
-        "fileSize": "118.89 MB"
+        "fileSize": "124.8 MB"
       },
       "web": {
         "enabled": false,
